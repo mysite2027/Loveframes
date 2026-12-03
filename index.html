@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoveFrames — 50×50 mm Custom Photo Magnets</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #e11d48;
+      --blush: #fff8f6;
+      --whatsapp: #16a34a;
+      --card: #ffffff;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--blush); color: var(--primary); line-height: 1.5; padding-bottom: 44px; }
+    header {
+      background: var(--primary); color: #fff; text-align: center; padding: 28px 16px 34px;
+    }
+    .logo-mark {
+      width: 54px; height: 54px; margin: 0 auto 10px; background: #fff8f6; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    header h1 { font-size: 1.7rem; letter-spacing: 0.4px; margin-bottom: 4px; }
+    header p { font-size: 0.9rem; color: #cbd5e1; }
+    .container { max-width: 540px; margin: -20px auto 0; padding: 0 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+    }
+    h2 { font-size: 1.05rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .step-badge {
+      background: var(--accent); color: #fff; width: 22px; height: 22px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700;
+    }
+    .spec-pill {
+      display: inline-block; background: #fff1f2; color: var(--accent); border: 1px solid #fecdd3;
+      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.83rem; margin-bottom: 12px;
+    }
+    .pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pack-btn {
+      border: 2px solid var(--border); border-radius: 10px; padding: 12px; cursor: pointer;
+      background: #fff; text-align: center; transition: 0.15s;
+    }
+    .pack-btn.active { border-color: var(--accent); background: #fff1f2; }
+    .pack-qty { font-weight: 700; font-size: 0.98rem; }
+    .pack-price { color: var(--accent); font-weight: 800; font-size: 0.92rem; margin-top: 2px; }
+    .pack-tag { font-size: 0.74rem; color: #16a34a; font-weight: 700; display: block; margin-top: 2px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin: 10px 0 4px; }
+    input, textarea, select {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 0.95rem; background: #fff;
+    }
+    .summary-box {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; font-size: 0.9rem;
+    }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .discount-text { color: #16a34a; font-weight: 700; }
+    .summary-total {
+      border-top: 1px solid #cbd5e1; padding-top: 8px; margin-top: 8px;
+      font-weight: 800; font-size: 1.08rem; color: var(--primary);
+    }
+    .upi-box {
+      background: #fefce8; border: 1px dashed #eab308; border-radius: 12px;
+      padding: 14px; margin-top: 12px; font-size: 0.85rem; text-align: center;
+    }
+    .qr-wrap {
+      margin: 10px auto 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .qr-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+    }
+    .qr-caption {
+      font-size: 0.76rem;
+      color: #475569;
+    }
+    .upi-link-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 14px;
+      background: #0f172a;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .upi-link-btn:hover { background: #1e293b; }
+    .btn-wa {
+      width: 100%; background: var(--whatsapp); color: #fff; border: none; border-radius: 10px;
+      padding: 15px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 14px;
+    }
+    .btn-wa:hover { background: #15803d; }
+    .note { font-size: 0.78rem; color: #64748b; text-align: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark" aria-hidden="true">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+      <rect x="4" y="4" width="24" height="24" rx="5" stroke="#0F172A" stroke-width="2.5"/>
+      <path d="M16 22.5C16 22.5 9.5 18.2 9.5 13.7C9.5 11.7 11.1 10.2 13 10.2C14.3 10.2 15.4 10.9 16 11.9C16.6 10.9 17.7 10.2 19 10.2C20.9 10.2 22.5 11.7 22.5 13.7C22.5 18.2 16 22.5 16 22.5Z" fill="#E11D48"/>
+    </svg>
+  </div>
+  <h1>LoveFrames</h1>
+  <p>Your Favourite Moments, Stuck Forever • 50×50 mm Custom Photo Magnets</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2><span class="step-badge">1</span> Select Magnet Quantity</h2>
+    <div class="spec-pill">50×50 mm Square • ₹429 / 6 pcs • 10% Off (&gt;12) • 15% Off (&gt;18)</div>
+    <div class="pack-grid">
+      <button type="button" class="pack-btn active" data-qty="6" onclick="selectPack(6, this)">
+        <div class="pack-qty">6 Pieces</div>
+        <div class="pack-price">₹429</div>
+        <span class="pack-tag">Starter Set</span>
+      </button>
+      <button type="button" class="pack-btn" data-qty="12" onclick="selectPack(12, this)">
+        <div class="pack-qty">12 Pieces</div>
+        <div class="pack-price">₹858</div>
+        <span class="pack-tag">Family Pack</span>
+      </button>
+      <button type="button" class="pack-btn" data-qty="18" onclick="selectPack(18, this)">
+        <div class="pack-qty">18 Pieces</div>
+        <div class="pack-price">₹1,158.30</div>
+        <span class="pack-tag">10% OFF (&gt;12 pcs)</span>
+      </button>
+      <button type="button" class="pack-btn" data-qty="24" onclick="selectPack(24, this)">
+        <div class="pack-qty">24 Pieces</div>
+        <div class="pack-price">₹1,458.60</div>
+        <span class="pack-tag">15% OFF (&gt;18 pcs)</span>
+      </button>
+    </div>
+
+    <label for="customQty">Or Enter Any Custom Quantity (Min 6 Pieces)</label>
+    <input type="number" id="customQty" min="6" step="1" value="6" oninput="onCustomQtyChange()" />
+  </div>
+
+  <div class="card">
+    <h2><span class="step-badge">2</span> Delivery Details</h2>
+    <label for="shippingZone">Shipping Zone</label>
+    <select id="shippingZone" onchange="recalculate()">
+      <option value="local_ap">Vijayawada / Andhra Pradesh</option>
+      <option value="rest_india">Rest of India</option>
+    </select>
+
+    <label for="custName">Full Name *</label>
+    <input type="text" id="custName" placeholder="Enter your name" required />
+
+    <label for="custPhone">Phone / WhatsApp Number *</label>
+    <input type="tel" id="custPhone" placeholder="10-digit mobile number" required />
+
+    <label for="custAddress">Full Delivery Address with Pincode *</label>
+    <textarea id="custAddress" rows="3" placeholder="Door/Flat No, Street, Area, City, Pincode"></textarea>
+
+    <label for="custNote">Gift / Border Note (Optional)</label>
+    <input type="text" id="custNote" placeholder="e.g., Anniversary gift, add white border" />
+  </div>
+
+  <div class="card">
+    <h2><span class="step-badge">3</span> Order Summary, UPI QR &amp; Checkout</h2>
+    <div class="summary-box">
+      <div class="summary-row"><span>Size:</span><strong>50×50 mm Square</strong></div>
+      <div class="summary-row"><span>Pieces:</span><strong id="sumQty">6 pcs</strong></div>
+      <div class="summary-row"><span>Subtotal:</span><span id="sumSubtotal">₹429.00</span></div>
+      <div class="summary-row"><span>Discount:</span><span class="discount-text" id="sumDiscount">-₹0.00 (0%)</span></div>
+      <div class="summary-row"><span>Net Magnet Price:</span><strong id="sumNet">₹429.00</strong></div>
+      <div class="summary-row"><span>Shipping:</span><strong id="sumShipping">₹40.00</strong></div>
+      <div class="summary-row summary-total"><span>Total Payable:</span><span id="sumTotal">₹469.00</span></div>
+    </div>
+
+    <div class="upi-box">
+      <strong>Scan UPI QR or Pay to UPI ID:</strong><br/>
+      <strong id="upiDisplay">9092040676@ybl</strong>
+
+      <div class="qr-wrap">
+        <div class="qr-card" id="upiQrContainer">
+          <img id="upiQrImg" alt="LoveFrames UPI QR Code" width="176" height="176" style="display:block; border-radius:6px;" />
+        </div>
+        <div class="qr-caption" id="qrAmountLabel">Amount encoded: ₹469.00</div>
+      </div>
+
+      <a id="upiPayAppLink" class="upi-link-btn" href="upi://pay?pa=9092040676@ybl&pn=LoveFrames&am=469.00&cu=INR">
+        Open UPI App (₹469.00)
+      </a>
+    </div>
+
+    <button type="button" class="btn-wa" onclick="sendWhatsAppOrder()">
+      Order &amp; Send Photos on WhatsApp →
+    </button>
+    <p class="note">Opens WhatsApp (+91 9092040676) with your exact order ticket. Attach your photos &amp; UPI payment screenshot in chat.</p>
+  </div>
+</div>
+
+<script>
+  const WHATSAPP_NUMBER = "919092040676";
+  const UPI_ID = "9092040676@ybl";
+  const PAYEE_NAME = "LoveFrames";
+  const BRAND_NAME = "LoveFrames";
+  const UNIT_PRICE = 429 / 6; // ₹71.50 per 50x50 mm magnet
+
+  document.getElementById("upiDisplay").innerText = UPI_ID;
+
+  let currentQty = 6;
+  let lastCalc = null;
+
+  function calcShipping(qty, zone) {
+    const isIndia = zone === "rest_india";
+    if (qty <= 6) return isIndia ? 60 : 40;
+    if (qty <= 12) return isIndia ? 75 : 50;
+    if (qty <= 18) return isIndia ? 90 : 60;
+    return isIndia ? 100 : 70;
+  }
+
+  function updateUpiQr(amount) {
+    const formattedAmt = amount.toFixed(2);
+    const upiUri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${encodeURIComponent(formattedAmt)}&cu=INR&tn=${encodeURIComponent(BRAND_NAME + " Order")}`;
+
+    const qrImg = document.getElementById("upiQrImg");
+    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(upiUri)}`;
+
+    document.getElementById("qrAmountLabel").innerText = `Dynamic UPI QR for ₹${formattedAmt} (${UPI_ID})`;
+    const appLink = document.getElementById("upiPayAppLink");
+    appLink.href = upiUri;
+    appLink.innerText = `Open UPI App (₹${formattedAmt})`;
+  }
+
+  function recalculate() {
+    const rawQty = parseInt(document.getElementById("customQty").value, 10);
+    currentQty = isNaN(rawQty) || rawQty < 6 ? 6 : rawQty;
+
+    const zone = document.getElementById("shippingZone").value;
+    const subtotal = currentQty * UNIT_PRICE;
+
+    let discountRate = 0;
+    if (currentQty > 18) discountRate = 0.15;
+    else if (currentQty > 12) discountRate = 0.10;
+
+    const discountAmount = subtotal * discountRate;
+    const netMagnet = subtotal - discountAmount;
+    const shipping = calcShipping(currentQty, zone);
+    const grandTotal = netMagnet + shipping;
+
+    document.getElementById("sumQty").innerText = `${currentQty} pcs`;
+    document.getElementById("sumSubtotal").innerText = `₹${subtotal.toFixed(2)}`;
+    document.getElementById("sumDiscount").innerText = `-₹${discountAmount.toFixed(2)} (${Math.round(discountRate * 100)}%)`;
+    document.getElementById("sumNet").innerText = `₹${netMagnet.toFixed(2)}`;
+    document.getElementById("sumShipping").innerText = `₹${shipping.toFixed(2)}`;
+    document.getElementById("sumTotal").innerText = `₹${grandTotal.toFixed(2)}`;
+
+    updateUpiQr(grandTotal);
+
+    lastCalc = { currentQty, zone, subtotal, discountRate, discountAmount, netMagnet, shipping, grandTotal };
+  }
+
+  function selectPack(qty, btn) {
+    document.querySelectorAll(".pack-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("customQty").value = qty;
+    recalculate();
+  }
+
+  function onCustomQtyChange() {
+    const val = parseInt(document.getElementById("customQty").value, 10);
+    document.querySelectorAll(".pack-btn").forEach(b => {
+      b.classList.toggle("active", parseInt(b.dataset.qty, 10) === val);
+    });
+    recalculate();
+  }
+
+  function sendWhatsAppOrder() {
+    recalculate();
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    const address = document.getElementById("custAddress").value.trim();
+    const note = document.getElementById("custNote").value.trim();
+
+    if (!name || !phone || !address) {
+      alert("Please fill in your Name, Phone Number, and Delivery Address.");
+      return;
+    }
+
+    const zoneLabel = lastCalc.zone === "rest_india" ? "Rest of India" : "Vijayawada / Andhra Pradesh";
+    const msg =
+`*NEW LOVEFRAMES ORDER*
+----------------------------
+*Size:* 50×50 mm Custom Photo Magnet
+*Quantity:* ${lastCalc.currentQty} pieces
+*Subtotal:* ₹${lastCalc.subtotal.toFixed(2)}
+*Discount (${Math.round(lastCalc.discountRate * 100)}%):* -₹${lastCalc.discountAmount.toFixed(2)}
+*Magnets Total:* ₹${lastCalc.netMagnet.toFixed(2)}
+*Shipping (${zoneLabel}):* ₹${lastCalc.shipping.toFixed(2)}
+*GRAND TOTAL:* ₹${lastCalc.grandTotal.toFixed(2)}
+*UPI ID:* ${UPI_ID}
+----------------------------
+*Customer:* ${name}
+*Phone:* ${phone}
+*Address:* ${address}
+${note ? `*Note:* ${note}
+` : ""}----------------------------
+Attaching my ${lastCalc.currentQty} photo(s) & UPI payment screenshot now.`;
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  recalculate();
+</script>
+</body>
+</html>
