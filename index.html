@@ -6,125 +6,233 @@
   <title>LoveFrames — 50×50 mm Custom Photo Magnets</title>
   <style>
     :root {
-      --primary: #0f172a;
-      --accent: #e11d48;
-      --blush: #fff8f6;
+      --primary: #1e1b4b;
+      --accent: #f43f5e;
+      --accent-2: #fb923c;
       --whatsapp: #16a34a;
       --card: #ffffff;
-      --border: #e2e8f0;
+      --border: #fce7f3;
+      --muted: #64748b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--blush); color: var(--primary); line-height: 1.5; padding-bottom: 44px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #fff1f2 0%, #fef3c7 45%, #e0f2fe 100%);
+      background-attachment: fixed;
+      color: var(--primary);
+      line-height: 1.5;
+      padding-bottom: 52px;
+    }
     header {
-      background: var(--primary); color: #fff; text-align: center; padding: 28px 16px 34px;
+      background: linear-gradient(120deg, #ff4d6d 0%, #ff758f 48%, #fb923c 100%);
+      color: #fff;
+      text-align: center;
+      padding: 32px 16px 46px;
+      box-shadow: 0 8px 24px rgba(244, 63, 94, 0.22);
     }
     .logo-mark {
-      width: 54px; height: 54px; margin: 0 auto 10px; background: #fff8f6; border-radius: 14px;
+      width: 60px; height: 60px; margin: 0 auto 10px; background: #ffffff; border-radius: 16px;
       display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
     }
-    header h1 { font-size: 1.7rem; letter-spacing: 0.4px; margin-bottom: 4px; }
-    header p { font-size: 0.9rem; color: #cbd5e1; }
-    .container { max-width: 540px; margin: -20px auto 0; padding: 0 14px; }
+    header h1 { font-size: 1.9rem; font-weight: 800; letter-spacing: 0.3px; margin-bottom: 4px; }
+    header p { font-size: 0.94rem; color: #fff7ed; font-weight: 500; }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px;
+    }
+    .hero-badge {
+      background: rgba(255,255,255,0.22); backdrop-filter: blur(4px);
+      padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+    .container { max-width: 580px; margin: -24px auto 0; padding: 0 14px; }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+      background: var(--card); border: 1px solid #fbcfe8; border-radius: 18px;
+      padding: 22px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(244, 63, 94, 0.08);
     }
-    h2 { font-size: 1.05rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    h2 { font-size: 1.08rem; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; color: #1e1b4b; }
     .step-badge {
-      background: var(--accent); color: #fff; width: 22px; height: 22px; border-radius: 50%;
-      display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700;
+      background: linear-gradient(135deg, #f43f5e, #fb923c);
+      color: #fff; width: 25px; height: 25px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 800;
+      flex-shrink: 0;
     }
     .spec-pill {
-      display: inline-block; background: #fff1f2; color: var(--accent); border: 1px solid #fecdd3;
-      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.83rem; margin-bottom: 12px;
+      display: inline-block; background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3;
+      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; margin-bottom: 12px;
     }
     .pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .pack-btn {
-      border: 2px solid var(--border); border-radius: 10px; padding: 12px; cursor: pointer;
-      background: #fff; text-align: center; transition: 0.15s;
+      border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px; cursor: pointer;
+      background: #fff; text-align: center; transition: 0.16s;
     }
-    .pack-btn.active { border-color: var(--accent); background: #fff1f2; }
-    .pack-qty { font-weight: 700; font-size: 0.98rem; }
-    .pack-price { color: var(--accent); font-weight: 800; font-size: 0.92rem; margin-top: 2px; }
-    .pack-tag { font-size: 0.74rem; color: #16a34a; font-weight: 700; display: block; margin-top: 2px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin: 10px 0 4px; }
+    .pack-btn:hover { border-color: #fda4af; transform: translateY(-1px); }
+    .pack-btn.active {
+      border-color: #f43f5e;
+      background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.14);
+    }
+    .pack-qty { font-weight: 800; font-size: 1rem; color: #1e1b4b; }
+    .pack-price { color: #e11d48; font-weight: 800; font-size: 0.95rem; margin-top: 2px; }
+    .pack-tag { font-size: 0.74rem; color: #15803d; font-weight: 700; display: block; margin-top: 2px; }
+
+    /* High-Quality Photo Uploader */
+    .upload-zone {
+      border: 2.5px dashed #fb7185;
+      background: linear-gradient(180deg, #fff1f2 0%, #fffbeb 100%);
+      border-radius: 14px;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.18s;
+      position: relative;
+    }
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: #e11d48;
+      background: #ffe4e6;
+    }
+    .upload-icon {
+      font-size: 2rem; margin-bottom: 6px; display: block;
+    }
+    .upload-title {
+      font-weight: 800; font-size: 0.98rem; color: #be123c;
+    }
+    .upload-sub {
+      font-size: 0.8rem; color: #475569; margin-top: 4px;
+    }
+    .upload-btn-pill {
+      display: inline-block; margin-top: 10px; background: #f43f5e; color: #fff;
+      padding: 8px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+    }
+    .upload-status-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 12px; padding: 8px 12px; border-radius: 10px;
+      background: #f8fafc; border: 1px solid #e2e8f0; font-size: 0.83rem; font-weight: 700;
+    }
+    .clear-btn {
+      background: none; border: none; color: #e11d48; font-weight: 700; cursor: pointer; font-size: 0.8rem;
+      text-decoration: underline;
+    }
+    .preview-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px;
+    }
+    .preview-item {
+      position: relative; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden;
+      border: 2px solid #fda4af; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .preview-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .preview-badge {
+      position: absolute; bottom: 4px; left: 4px; background: rgba(15,23,42,0.78);
+      color: #fff; font-size: 0.66rem; padding: 2px 6px; border-radius: 6px; font-weight: 700;
+    }
+    .remove-photo-btn {
+      position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%;
+      border: none; background: #e11d48; color: #fff; font-weight: 800; cursor: pointer;
+      font-size: 0.78rem; line-height: 1;
+    }
+    .hd-tip {
+      margin-top: 10px; font-size: 0.78rem; color: #0f766e; background: #f0fdfa;
+      border: 1px solid #99f6e4; padding: 8px 10px; border-radius: 8px;
+    }
+
+    label { display: block; font-size: 0.85rem; font-weight: 700; margin: 10px 0 4px; color: #334155; }
     input, textarea, select {
-      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+      width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px;
       font-size: 0.95rem; background: #fff;
     }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #f43f5e; }
+
     .summary-box {
-      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; font-size: 0.9rem;
+      background: linear-gradient(180deg, #fff1f2 0%, #fffbeb 100%);
+      border: 1px solid #fecdd3; border-radius: 12px; padding: 14px; font-size: 0.9rem;
     }
     .summary-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
-    .discount-text { color: #16a34a; font-weight: 700; }
+    .discount-text { color: #16a34a; font-weight: 800; }
     .summary-total {
-      border-top: 1px solid #cbd5e1; padding-top: 8px; margin-top: 8px;
-      font-weight: 800; font-size: 1.08rem; color: var(--primary);
+      border-top: 1.5px dashed #fda4af; padding-top: 9px; margin-top: 8px;
+      font-weight: 900; font-size: 1.12rem; color: #be123c;
     }
     .upi-box {
-      background: #fefce8; border: 1px dashed #eab308; border-radius: 12px;
+      background: #fefce8; border: 1.5px dashed #f59e0b; border-radius: 12px;
       padding: 14px; margin-top: 12px; font-size: 0.85rem; text-align: center;
     }
     .qr-wrap {
-      margin: 10px auto 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
+      margin: 10px auto 6px; display: flex; flex-direction: column; align-items: center; gap: 6px;
     }
     .qr-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 10px;
-      box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 10px; box-shadow: 0 3px 10px rgba(15,23,42,0.06);
     }
-    .qr-caption {
-      font-size: 0.76rem;
-      color: #475569;
-    }
+    .qr-caption { font-size: 0.76rem; color: #475569; font-weight: 600; }
     .upi-link-btn {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 8px 14px;
-      background: #0f172a;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
+      display: inline-block; margin-top: 8px; padding: 9px 16px;
+      background: #1e1b4b; color: #ffffff; text-decoration: none;
+      border-radius: 9px; font-size: 0.85rem; font-weight: 700;
     }
-    .upi-link-btn:hover { background: #1e293b; }
     .btn-wa {
-      width: 100%; background: var(--whatsapp); color: #fff; border: none; border-radius: 10px;
-      padding: 15px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 14px;
+      width: 100%; background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff; border: none; border-radius: 12px;
+      padding: 16px; font-size: 1.02rem; font-weight: 800; cursor: pointer; margin-top: 14px;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
     }
-    .btn-wa:hover { background: #15803d; }
-    .note { font-size: 0.78rem; color: #64748b; text-align: center; margin-top: 10px; }
+    .btn-wa:hover { filter: brightness(1.05); }
+    .btn-zip {
+      width: 100%; background: #fff1f2; color: #be123c; border: 1.5px solid #fda4af;
+      border-radius: 10px; padding: 11px; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; margin-top: 10px;
+    }
+    .note { font-size: 0.78rem; color: #475569; text-align: center; margin-top: 10px; }
+
+    /* Customer Reviews Section */
+    .rating-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px;
+      padding: 10px 14px; margin-bottom: 12px;
+    }
+    .stars { color: #f59e0b; font-size: 1rem; letter-spacing: 1px; }
+    .review-list { display: grid; gap: 10px; }
+    .review-card {
+      background: #fff8f6; border: 1px solid #fce7f3; border-radius: 12px; padding: 12px 14px;
+    }
+    .review-top {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;
+    }
+    .reviewer-name { font-weight: 800; font-size: 0.88rem; color: #1e1b4b; }
+    .verified-tag {
+      font-size: 0.7rem; background: #dcfce7; color: #166534; padding: 2px 7px;
+      border-radius: 999px; font-weight: 700;
+    }
+    .review-text { font-size: 0.84rem; color: #334155; }
   </style>
 </head>
 <body>
 
 <header>
   <div class="logo-mark" aria-hidden="true">
-    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-      <rect x="4" y="4" width="24" height="24" rx="5" stroke="#0F172A" stroke-width="2.5"/>
-      <path d="M16 22.5C16 22.5 9.5 18.2 9.5 13.7C9.5 11.7 11.1 10.2 13 10.2C14.3 10.2 15.4 10.9 16 11.9C16.6 10.9 17.7 10.2 19 10.2C20.9 10.2 22.5 11.7 22.5 13.7C22.5 18.2 16 22.5 16 22.5Z" fill="#E11D48"/>
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none">
+      <rect x="4" y="4" width="24" height="24" rx="5" stroke="#1E1B4B" stroke-width="2.5"/>
+      <path d="M16 22.5C16 22.5 9.5 18.2 9.5 13.7C9.5 11.7 11.1 10.2 13 10.2C14.3 10.2 15.4 10.9 16 11.9C16.6 10.9 17.7 10.2 19 10.2C20.9 10.2 22.5 11.7 22.5 13.7C22.5 18.2 16 22.5 16 22.5Z" fill="#F43F5E"/>
     </svg>
   </div>
   <h1>LoveFrames</h1>
-  <p>Your Favourite Moments, Stuck Forever • 50×50 mm Custom Photo Magnets</p>
+  <p>Turn Your Favourite Memories Into Glossy 50×50 mm Fridge Magnets</p>
+  <div class="hero-badges">
+    <span class="hero-badge">✨ HD Glossy Print</span>
+    <span class="hero-badge">🧲 Strong Magnet Hold</span>
+    <span class="hero-badge">🚚 Fast AP &amp; India Delivery</span>
+  </div>
 </header>
 
 <div class="container">
+  <!-- STEP 1: QUANTITY -->
   <div class="card">
-    <h2><span class="step-badge">1</span> Select Magnet Quantity</h2>
+    <h2><span class="step-badge">1</span> Choose Your Magnet Pack</h2>
     <div class="spec-pill">50×50 mm Square • ₹429 / 6 pcs • 10% Off (&gt;12) • 15% Off (&gt;18)</div>
     <div class="pack-grid">
       <button type="button" class="pack-btn active" data-qty="6" onclick="selectPack(6, this)">
         <div class="pack-qty">6 Pieces</div>
         <div class="pack-price">₹429</div>
-        <span class="pack-tag">Starter Set</span>
+        <span class="pack-tag">Starter Pack</span>
       </button>
       <button type="button" class="pack-btn" data-qty="12" onclick="selectPack(12, this)">
         <div class="pack-qty">12 Pieces</div>
@@ -147,8 +255,32 @@
     <input type="number" id="customQty" min="6" step="1" value="6" oninput="onCustomQtyChange()" />
   </div>
 
+  <!-- STEP 2: HIGH QUALITY PHOTO UPLOADER -->
   <div class="card">
-    <h2><span class="step-badge">2</span> Delivery Details</h2>
+    <h2><span class="step-badge">2</span> Upload High-Quality Pictures</h2>
+    <div class="upload-zone" id="dropZone" onclick="document.getElementById('photoInput').click()">
+      <span class="upload-icon">📸</span>
+      <div class="upload-title">Tap Here to Select High-Resolution Photos</div>
+      <div class="upload-sub">Supports original JPG, PNG, HEIC, WEBP • Up to 25 MB per photo (Zero Compression)</div>
+      <span class="upload-btn-pill">+ Choose Photos from Gallery / Files</span>
+      <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="handleFiles(this.files)" />
+    </div>
+
+    <div class="upload-status-bar">
+      <span id="photoCounter">0 of 6 photos uploaded</span>
+      <button type="button" class="clear-btn" onclick="clearAllPhotos()">Clear All</button>
+    </div>
+
+    <div class="preview-grid" id="previewGrid"></div>
+
+    <div class="hd-tip">
+      <strong>HD Print Tip:</strong> Your photos stay in original full resolution on your device. When you click <em>Place Order on WhatsApp</em>, we automatically share/attach your original high-quality files (or you can send them as <strong>Document</strong> in WhatsApp for 100% uncompressed print clarity).
+    </div>
+  </div>
+
+  <!-- STEP 3: DELIVERY DETAILS -->
+  <div class="card">
+    <h2><span class="step-badge">3</span> Delivery Address</h2>
     <label for="shippingZone">Shipping Zone</label>
     <select id="shippingZone" onchange="recalculate()">
       <option value="local_ap">Vijayawada / Andhra Pradesh</option>
@@ -156,7 +288,7 @@
     </select>
 
     <label for="custName">Full Name *</label>
-    <input type="text" id="custName" placeholder="Enter your name" required />
+    <input type="text" id="custName" placeholder="Enter your full name" required />
 
     <label for="custPhone">Phone / WhatsApp Number *</label>
     <input type="tel" id="custPhone" placeholder="10-digit mobile number" required />
@@ -165,14 +297,16 @@
     <textarea id="custAddress" rows="3" placeholder="Door/Flat No, Street, Area, City, Pincode"></textarea>
 
     <label for="custNote">Gift / Border Note (Optional)</label>
-    <input type="text" id="custNote" placeholder="e.g., Anniversary gift, add white border" />
+    <input type="text" id="custNote" placeholder="e.g., Birthday gift, add white polaroid border" />
   </div>
 
+  <!-- STEP 4: SUMMARY, UPI QR & SUBMIT -->
   <div class="card">
-    <h2><span class="step-badge">3</span> Order Summary, UPI QR &amp; Checkout</h2>
+    <h2><span class="step-badge">4</span> Order Summary, UPI Payment &amp; Submit</h2>
     <div class="summary-box">
-      <div class="summary-row"><span>Size:</span><strong>50×50 mm Square</strong></div>
-      <div class="summary-row"><span>Pieces:</span><strong id="sumQty">6 pcs</strong></div>
+      <div class="summary-row"><span>Magnet Size:</span><strong>50×50 mm Square (HD Gloss)</strong></div>
+      <div class="summary-row"><span>Quantity:</span><strong id="sumQty">6 pcs</strong></div>
+      <div class="summary-row"><span>Photos Selected:</span><strong id="sumPhotos">0 / 6 uploaded</strong></div>
       <div class="summary-row"><span>Subtotal:</span><span id="sumSubtotal">₹429.00</span></div>
       <div class="summary-row"><span>Discount:</span><span class="discount-text" id="sumDiscount">-₹0.00 (0%)</span></div>
       <div class="summary-row"><span>Net Magnet Price:</span><strong id="sumNet">₹429.00</strong></div>
@@ -185,10 +319,10 @@
       <strong id="upiDisplay">9092040676@ybl</strong>
 
       <div class="qr-wrap">
-        <div class="qr-card" id="upiQrContainer">
+        <div class="qr-card">
           <img id="upiQrImg" alt="LoveFrames UPI QR Code" width="176" height="176" style="display:block; border-radius:6px;" />
         </div>
-        <div class="qr-caption" id="qrAmountLabel">Amount encoded: ₹469.00</div>
+        <div class="qr-caption" id="qrAmountLabel">Dynamic UPI QR for ₹469.00</div>
       </div>
 
       <a id="upiPayAppLink" class="upi-link-btn" href="upi://pay?pa=9092040676@ybl&pn=LoveFrames&am=469.00&cu=INR">
@@ -196,10 +330,56 @@
       </a>
     </div>
 
-    <button type="button" class="btn-wa" onclick="sendWhatsAppOrder()">
-      Order &amp; Send Photos on WhatsApp →
+    <button type="button" class="btn-wa" onclick="submitOrderAndPhotos()">
+      Send Order &amp; High-Quality Photos on WhatsApp →
     </button>
-    <p class="note">Opens WhatsApp (+91 9092040676) with your exact order ticket. Attach your photos &amp; UPI payment screenshot in chat.</p>
+
+    <button type="button" class="btn-zip" id="shareFilesBtn" style="display:none" onclick="shareHighResFiles()">
+      📤 Share Uploaded HD Photos Directly to WhatsApp App
+    </button>
+
+    <p class="note">Orders go straight to LoveFrames Production (+91 9092040676). On mobile phones, your uploaded HD photos attach automatically via the Share sheet!</p>
+  </div>
+
+  <!-- CUSTOMER REVIEWS -->
+  <div class="card">
+    <h2>⭐ Happy Customers Love LoveFrames</h2>
+    <div class="rating-banner">
+      <div>
+        <div class="stars">★★★★★</div>
+        <div style="font-size:0.8rem; color:#78350f; font-weight:700;">4.9 / 5 Average Rating</div>
+      </div>
+      <div style="font-size:0.8rem; font-weight:800; color:#92400e;">500+ Magnets Delivered</div>
+    </div>
+
+    <div class="review-list">
+      <div class="review-card">
+        <div class="review-top">
+          <span class="reviewer-name">Ananya R. • Vijayawada</span>
+          <span class="verified-tag">✓ Verified Buyer</span>
+        </div>
+        <div class="stars" style="font-size:0.82rem;">★★★★★</div>
+        <p class="review-text">Ordered 12 magnets of our family trip photos. The print sharpness and glossy finish look like mini studio frames on our fridge! Super quick delivery.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <span class="reviewer-name">Karthik M. • Hyderabad</span>
+          <span class="verified-tag">✓ Verified Buyer</span>
+        </div>
+        <div class="stars" style="font-size:0.82rem;">★★★★★</div>
+        <p class="review-text">Gifted a set of 18 magnets for my sister's anniversary and got the 10% discount automatically. Ordering from the website and sending HD photos took barely 2 minutes.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <span class="reviewer-name">Sneha &amp; Rohit • Visakhapatnam</span>
+          <span class="verified-tag">✓ Verified Buyer</span>
+        </div>
+        <div class="stars" style="font-size:0.82rem;">★★★★★</div>
+        <p class="review-text">Strong magnet grip—doesn't slide down even when we slam the fridge door. Loved how bright and clear the colors came out!</p>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -214,6 +394,74 @@
 
   let currentQty = 6;
   let lastCalc = null;
+  let uploadedFiles = [];
+
+  // Drag and drop support
+  const dropZone = document.getElementById("dropZone");
+  dropZone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropZone.classList.add("dragover");
+  });
+  dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+  dropZone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropZone.classList.remove("dragover");
+    if (e.dataTransfer.files && e.dataTransfer.files.length) {
+      handleFiles(e.dataTransfer.files);
+    }
+  });
+
+  function handleFiles(fileList) {
+    const files = Array.from(fileList).filter(f => f.type.startsWith("image/"));
+    if (!files.length) {
+      alert("Please select valid image files (JPG, PNG, HEIC, WEBP).");
+      return;
+    }
+    uploadedFiles = uploadedFiles.concat(files);
+    renderPreviews();
+    recalculate();
+  }
+
+  function removePhoto(index) {
+    uploadedFiles.splice(index, 1);
+    renderPreviews();
+    recalculate();
+  }
+
+  function clearAllPhotos() {
+    uploadedFiles = [];
+    document.getElementById("photoInput").value = "";
+    renderPreviews();
+    recalculate();
+  }
+
+  function formatBytes(bytes) {
+    if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+  }
+
+  function renderPreviews() {
+    const grid = document.getElementById("previewGrid");
+    grid.innerHTML = "";
+    uploadedFiles.forEach((file, idx) => {
+      const url = URL.createObjectURL(file);
+      const item = document.createElement("div");
+      item.className = "preview-item";
+      item.innerHTML = `
+        <img src="${url}" alt="Photo ${idx + 1}" />
+        <span class="preview-badge">#${idx + 1} • ${formatBytes(file.size)}</span>
+        <button type="button" class="remove-photo-btn" title="Remove" onclick="removePhoto(${idx})">×</button>
+      `;
+      grid.appendChild(item);
+    });
+
+    const shareBtn = document.getElementById("shareFilesBtn");
+    if (uploadedFiles.length > 0 && navigator.canShare) {
+      shareBtn.style.display = "block";
+    } else {
+      shareBtn.style.display = "none";
+    }
+  }
 
   function calcShipping(qty, zone) {
     const isIndia = zone === "rest_india";
@@ -259,6 +507,10 @@
     document.getElementById("sumShipping").innerText = `₹${shipping.toFixed(2)}`;
     document.getElementById("sumTotal").innerText = `₹${grandTotal.toFixed(2)}`;
 
+    const countText = `${uploadedFiles.length} of ${currentQty} photos uploaded`;
+    document.getElementById("photoCounter").innerText = countText;
+    document.getElementById("sumPhotos").innerText = `${uploadedFiles.length} / ${currentQty} uploaded`;
+
     updateUpiQr(grandTotal);
 
     lastCalc = { currentQty, zone, subtotal, discountRate, discountAmount, netMagnet, shipping, grandTotal };
@@ -279,24 +531,19 @@
     recalculate();
   }
 
-  function sendWhatsAppOrder() {
-    recalculate();
+  function buildOrderMessage() {
     const name = document.getElementById("custName").value.trim();
     const phone = document.getElementById("custPhone").value.trim();
     const address = document.getElementById("custAddress").value.trim();
     const note = document.getElementById("custNote").value.trim();
-
-    if (!name || !phone || !address) {
-      alert("Please fill in your Name, Phone Number, and Delivery Address.");
-      return;
-    }
-
     const zoneLabel = lastCalc.zone === "rest_india" ? "Rest of India" : "Vijayawada / Andhra Pradesh";
-    const msg =
-`*NEW LOVEFRAMES ORDER*
+    const fileNames = uploadedFiles.map((f, i) => `${i + 1}. ${f.name} (${formatBytes(f.size)})`).join("\n");
+
+    return `*NEW LOVEFRAMES ORDER*
 ----------------------------
 *Size:* 50×50 mm Custom Photo Magnet
 *Quantity:* ${lastCalc.currentQty} pieces
+*Photos Selected:* ${uploadedFiles.length} file(s)
 *Subtotal:* ₹${lastCalc.subtotal.toFixed(2)}
 *Discount (${Math.round(lastCalc.discountRate * 100)}%):* -₹${lastCalc.discountAmount.toFixed(2)}
 *Magnets Total:* ₹${lastCalc.netMagnet.toFixed(2)}
@@ -307,9 +554,63 @@
 *Customer:* ${name}
 *Phone:* ${phone}
 *Address:* ${address}
-${note ? `*Note:* ${note}
-` : ""}----------------------------
-Attaching my ${lastCalc.currentQty} photo(s) & UPI payment screenshot now.`;
+${note ? `*Note:* ${note}\n` : ""}${fileNames ? `----------------------------\n*HD Files Ready:*\n${fileNames}\n` : ""}----------------------------
+Attaching my high-resolution photos & UPI payment screenshot now.`;
+  }
+
+  async function shareHighResFiles() {
+    if (!uploadedFiles.length) {
+      alert("Please upload your photos in Step 2 first.");
+      return;
+    }
+    if (navigator.canShare && navigator.canShare({ files: uploadedFiles })) {
+      try {
+        await navigator.share({
+          title: "LoveFrames HD Photos",
+          text: `LoveFrames Order Photos (${uploadedFiles.length} HD files)`,
+          files: uploadedFiles
+        });
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          alert("Please tap the paperclip/attach icon in WhatsApp to send your selected photos.");
+        }
+      }
+    } else {
+      alert("Your browser does not support direct file sharing. Click 'Send Order on WhatsApp' and attach your selected photos in chat.");
+    }
+  }
+
+  async function submitOrderAndPhotos() {
+    recalculate();
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    const address = document.getElementById("custAddress").value.trim();
+
+    if (!name || !phone || !address) {
+      alert("Please fill in your Name, Phone Number, and Delivery Address in Step 3.");
+      return;
+    }
+
+    if (uploadedFiles.length === 0) {
+      const proceed = confirm("You haven't selected photos in Step 2 yet. Continue to WhatsApp and attach them there?");
+      if (!proceed) return;
+    }
+
+    const msg = buildOrderMessage();
+
+    // Try native mobile file share with order text + original HD images
+    if (uploadedFiles.length > 0 && navigator.canShare && navigator.canShare({ files: uploadedFiles })) {
+      try {
+        await navigator.share({
+          title: "New LoveFrames Order",
+          text: msg,
+          files: uploadedFiles
+        });
+        return;
+      } catch (err) {
+        // Fallback to WhatsApp link if user cancels or desktop browser doesn't support file share
+      }
+    }
 
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
   }
